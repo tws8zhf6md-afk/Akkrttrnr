@@ -62,7 +62,7 @@ function check(){const pc=new Set([...held].map(n=>n%12)),extra=[...pc].filter(n
  if(extra.length)msg="❌ Fout: "+extra.map(n=>N[n]).join(", ")+" hoort er niet bij";
  else if(lack.length){cls="";msg="Nog niet volledig"}
  else if(Math.min(...held)%12!=wanted())msg="❌ Juiste noten, maar onderaan moet "+N[wanted()]+" liggen";
- else{cls="ok";msg="😊 Juist! Laat de toetsen los.";done=true;if(step+1>=steps()){total++;if(!miss)good++;score()}}
+ else{cls="ok";msg="😊 Juist!";done=true;if(step+1>=steps()){total++;if(!miss)good++;score()}}
  if(cls=="no")miss=true;document.body.className=cls;$("msg").textContent=msg}
 function onMidi(e){const[s,n,v]=e.data,t=s&0xf0;if(t==0x90&&v>0)held.add(n);else if(t==0x80||t==0x90)held.delete(n);else return;changed()}
 async function midi(){if(!navigator.requestMIDIAccess){$("dev").textContent="Deze browser ondersteunt geen MIDI.";return}
